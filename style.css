@@ -1,0 +1,143 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  display: flex;
+}
+
+/* CENTER LOGIN */
+.login-section {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #caf0f8;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.login-section h2 {
+  margin-bottom: 20px;
+  color: #023e8a;
+}
+
+.login-section input, .login-section select {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #0077b6;
+}
+
+.login-section button {
+  width: 100%;
+  padding: 10px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-section button:hover {
+  background: #023e8a;
+}
+
+/* SIDEBAR */
+#sidebar {
+  width: 220px;
+  background: #023e8a;
+  color: white;
+  height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+}
+
+#sidebar h2 {
+  text-align: center;
+  font-size: 1.4em;
+  margin-bottom: 20px;
+}
+
+#sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar nav ul li {
+  margin: 15px 0;
+}
+
+#sidebar nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: block;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+#sidebar nav ul li a:hover {
+  background: #0077b6;
+}
+
+main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card {
+  background: #caf0f8;
+  flex: 1 1 150px;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table, th, td {
+  border: 1px solid #0077b6;
+}
+
+th, td {
+  padding: 8px;
+  text-align: center;
+}
+
+button {
+  padding: 8px 12px;
+  margin-top: 5px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #023e8a;
+}
+
+input, select {
+  padding: 5px;
+  margin: 5px 0;
+}
+
+/* HIDE SECTIONS INITIALLY */
+.admin-section, .driver-section, #main-content, #sidebar, #navMenu {
+  display: none;
+}

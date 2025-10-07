@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Water Can App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION CENTERED -->
+<section id="loginSection" class="login-section">
+  <h2>💧 Smart Water Can App</h2>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <select id="role">
+      <option value="admin">Admin</option>
+      <option value="driver">Driver</option>
+    </select>
+    <button type="submit">Login</button>
+  </form>
+  <p id="loginError" style="color:red;"></p>
+</section>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <h2>💧 Smart Water Can App</h2>
+  <nav id="navMenu">
+    <ul>
+      <li><a href="#adminDashboard">🏠 Dashboard</a></li>
+      <li><a href="#customers">👥 Customers</a></li>
+      <li><a href="#drivers">🚚 Drivers</a></li>
+      <li><a href="#billing">🧾 Billing</a></li>
+      <li><a href="#driverDashboard">👨‍💼 Driver Panel</a></li>
+      <li><a href="#" id="logoutLink">🔓 Logout</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+  <header>
+    <h1>Smart Water Can App</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminDashboard" class="section admin-section">
+    <h2>Admin Dashboard</h2>
+    <div class="cards">
+      <div class="card"><h3>Total Customers</h3><p id="totalCustomers">0</p></div>
+      <div class="card"><h3>Total Drivers</h3><p id="totalDrivers">0</p></div>
+      <div class="card"><h3>Delivered Cans</h3><p id="deliveredCans">0</p></div>
+      <div class="card"><h3>Pending Payments</h3><p id="pendingPayments">₹0</p></div>
+      <div class="card"><h3>Profit</h3><p id="profit">₹0</p></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="customers" class="section admin-section driver-section">
+    <h2>Customers</h2>
+    <form id="customerForm">
+      <input type="text" id="customerName" placeholder="Name" required>
+      <input type="text" id="customerPhone" placeholder="Phone" required>
+      <input type="text" id="customerAddress" placeholder="Address" required>
+      <input type="number" id="fullCans" placeholder="Full Cans" min="0" value="0" required>
+      <input type="number" id="emptyCans" placeholder="Empty Cans" min="0" value="0" required>
+      <select id="paymentType">
+        <option value="cash">Cash</option>
+        <option value="upi">UPI</option>
+      </select>
+      <select id="assignDriver">
+        <option value="1">Driver 1</option>
+        <option value="2">Driver 2</option>
+        <option value="3">Driver 3</option>
+        <option value="4">Driver 4</option>
+      </select>
+      <button type="submit">Add Customer</button>
+    </form>
+
+    <table id="customerTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Total Cans</th>
+          <th>Full Cans</th>
+          <th>Empty Cans</th>
+          <th>Payment</th>
+          <th>Amount Paid</th>
+          <th>Driver</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- DRIVERS -->
+  <section id="drivers" class="section admin-section">
+    <h2>Drivers</h2>
+    <form id="driverForm">
+      <input type="text" id="driverName" placeholder="Driver Name" required>
+      <input type="text" id="driverPhone" placeholder="Phone" required>
+      <button type="submit">Add Driver</button>
+    </form>
+    <table id="driverTable">
+      <thead>
+        <tr><th>Name</th><th>Phone</th><th>Assigned Customers</th><th>Delivered Cans</th><th>Pending Payments</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- BILLING -->
+  <section id="billing" class="section admin-section">
+    <h2>Billing</h2>
+    <form id="billingForm">
+      <input type="text" id="billCustomer" placeholder="Customer Name or Phone" required>
+      <label>From Date: <input type="date" id="billFrom" required></label>
+      <label>To Date: <input type="date" id="billTo" required></label>
+      <button type="submit">Generate Bill</button>
+    </form>
+    <div id="billResult"></div>
+  </section>
+
+  <!-- DRIVER DASHBOARD -->
+  <section id="driverDashboard" class="section driver-section">
+    <h2>Driver Dashboard</h2>
+    <p id="driverNameDisplay">Welcome, Driver</p>
+    <table id="driverCustomerTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Total Cans</th>
+          <th>Full Cans</th>
+          <th>Empty Cans</th>
+          <th>Payment</th>
+          <th>Amount Paid</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
